@@ -31,10 +31,8 @@ module.exports = function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const urlPath = req.url.split('?')[0];
-
   // POST /api/shorten
-  if (req.method === 'POST' && urlPath === '/api/shorten') {
+  if (req.method === 'POST') {
     const { url, alias } = req.body || {};
 
     if (!url || typeof url !== 'string') {
@@ -95,8 +93,8 @@ module.exports = function handler(req, res) {
   }
 
   // GET /r/:code
-  if (req.method === 'GET' && urlPath.startsWith('/r/')) {
-    const code = urlPath.replace('/r/', '');
+  if (req.method === 'GET' && req.query && req.query.code) {
+    const code = req.query.code;
     
     if (!code) return res.status(400).send('Missing short code.');
 
@@ -142,10 +140,5 @@ module.exports = function handler(req, res) {
   }
 
   // Fallback API 404
-  if (urlPath.startsWith('/api')) {
-    return res.status(404).json({ error: 'Endpoint not found' });
-  }
-
-  // Not an API route
-  return res.status(404).send('Not Found');
+  return res.status(404).json({ error: 'Endpoint not found' });
 };

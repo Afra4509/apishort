@@ -3,7 +3,8 @@
   "buildCommand": "npm install --prefix client && npm run build --prefix client",
   "outputDirectory": "client/dist",
   "rewrites": [
-    { "source": "/r/:code", "destination": "/api/r/:code" },
+    { "source": "/api/shorten", "destination": "/api/core" },
+    { "source": "/r/:code", "destination": "/api/core?code=:code" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
