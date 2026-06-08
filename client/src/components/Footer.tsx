@@ -10,7 +10,7 @@ export default function Footer() {
             <Link2 size={12} className="text-white" strokeWidth={2.5} />
           </span>
           <span className="font-bold text-sm text-[#0F172A] dark:text-[#F1F5F9]">
-            Short<span className="text-[#2563EB]">.ly</span>
+            Fera<span className="text-[#2563EB]"> API</span>
           </span>
         </div>
 
@@ -21,7 +21,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <p className="text-xs text-[#94A3B8]">
-          &copy; {new Date().getFullYear()} Short.ly
+          &copy; {new Date().getFullYear()} Fera API
         </p>
       </div>
     </footer>

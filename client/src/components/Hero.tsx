@@ -11,6 +11,7 @@ interface HeroProps {
 
 export default function Hero({ onResult, onToast }: HeroProps) {
   const [url, setUrl] = useState('')
+  const [alias, setAlias] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -36,9 +37,10 @@ export default function Hero({ onResult, onToast }: HeroProps) {
     setError('')
     setLoading(true)
     try {
-      const result = await shortenUrl(url.trim())
+      const result = await shortenUrl(url.trim(), alias.trim())
       onResult(result)
       setUrl('')
+      setAlias('')
       // Scroll to result
       setTimeout(() => {
         document.getElementById('result-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -86,43 +88,59 @@ export default function Hero({ onResult, onToast }: HeroProps) {
         </p>
 
         {/* Input row */}
-        <div className="fade-in">
-          <div className={clsx(
-            'flex flex-col sm:flex-row gap-3 p-2 rounded-2xl transition-all duration-200',
-            'bg-white dark:bg-[#1E293B] shadow-[0_2px_24px_0_rgba(15,23,42,0.1)]',
-            'border',
-            error ? 'border-red-400' : 'border-[#E5E7EB] dark:border-[#334155]',
-          )}>
-            <input
-              ref={inputRef}
-              id="url-input"
-              type="url"
-              value={url}
-              onChange={e => { setUrl(e.target.value); setError('') }}
-              onKeyDown={handleKey}
-              placeholder="https://example.com/very-long-url..."
-              autoComplete="off"
-              spellCheck={false}
-              className="flex-1 bg-transparent text-[#0F172A] dark:text-[#F1F5F9]
-                         placeholder-[#94A3B8] dark:placeholder-[#64748B]
-                         px-3 py-2.5 text-base outline-none min-w-0"
-            />
-            <button
-              id="shorten-btn"
-              onClick={handleSubmit}
-              disabled={loading}
-              className="btn-primary whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed
-                         sm:min-w-[140px] justify-center"
-            >
-              {loading ? (
-                <Loader2 size={18} className="animate-spin" />
-              ) : (
-                <>
-                  Shorten
-                  <ArrowRight size={16} />
-                </>
-              )}
-            </button>
+        <div className="fade-in max-w-xl mx-auto">
+          <div className="flex flex-col gap-4">
+            <div className={clsx(
+              'flex flex-col sm:flex-row gap-3 p-2 rounded-2xl transition-all duration-200',
+              'bg-white dark:bg-[#1E293B] shadow-[0_2px_24px_0_rgba(15,23,42,0.1)]',
+              'border',
+              error ? 'border-red-400' : 'border-[#E5E7EB] dark:border-[#334155]',
+            )}>
+              <input
+                ref={inputRef}
+                id="url-input"
+                type="url"
+                value={url}
+                onChange={e => { setUrl(e.target.value); setError('') }}
+                onKeyDown={handleKey}
+                placeholder="https://example.com/very-long-url..."
+                autoComplete="off"
+                spellCheck={false}
+                className="flex-1 bg-transparent text-[#0F172A] dark:text-[#F1F5F9]
+                           placeholder-[#94A3B8] dark:placeholder-[#64748B]
+                           px-3 py-2.5 text-base outline-none min-w-0"
+              />
+              <div className="w-px bg-[#E5E7EB] dark:bg-[#334155] hidden sm:block mx-1 my-2"></div>
+              <input
+                id="alias-input"
+                type="text"
+                value={alias}
+                onChange={e => { setAlias(e.target.value); setError('') }}
+                onKeyDown={handleKey}
+                placeholder="Custom alias (optional)"
+                autoComplete="off"
+                spellCheck={false}
+                className="flex-1 sm:max-w-[200px] bg-transparent text-[#0F172A] dark:text-[#F1F5F9]
+                           placeholder-[#94A3B8] dark:placeholder-[#64748B]
+                           px-3 py-2.5 text-base outline-none min-w-0"
+              />
+              <button
+                id="shorten-btn"
+                onClick={handleSubmit}
+                disabled={loading}
+                className="btn-primary whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed
+                           sm:min-w-[120px] justify-center"
+              >
+                {loading ? (
+                  <Loader2 size={18} className="animate-spin" />
+                ) : (
+                  <>
+                    Shorten
+                    <ArrowRight size={16} />
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Error message */}

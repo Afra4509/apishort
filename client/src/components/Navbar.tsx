@@ -16,7 +16,7 @@ export default function Navbar({ dark, onToggleDark }: NavbarProps) {
             <Link2 size={15} className="text-white" strokeWidth={2.5} />
           </span>
           <span className="font-bold text-lg tracking-tight text-[#0F172A] dark:text-[#F1F5F9]">
-            Short<span className="text-[#2563EB]">.ly</span>
+            Fera<span className="text-[#2563EB]"> API</span>
           </span>
         </a>
 
